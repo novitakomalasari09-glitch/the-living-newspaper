@@ -2,13 +2,21 @@
 
 A game by Novita Komalasari
 
-A flight log is about to go to press. Two figures have traded places. Can you catch the mistake before your newspaper prints it?
+When did Eagle land on the Moon? Before the paper goes to press, student editors restore a launch photograph, calculate the landing time and check the story against NASA’s records.
 
-This bilingual, offline game puts students in the editor’s chair. A plausible answer can fit one clue and contradict another. Players learn to check a claim against multiple pieces of evidence and revisit the original source.
+[Play The Living Newspaper](https://the-living-newspaper-game-by-novita-komalasari-a5v93gthdu.openbot.site/) in English or Indonesian, or download the single HTML file for offline play.
 
-![The proof desk compares a proposed correction with both editor notes.](proof-desk.png)
+## Try the Apollo 11 demo
 
-## Play
+1. On the front page, copy or type `APOLLO-11` into **Class code** and choose **Open puzzle**. You can also [start at Photo 1](https://the-living-newspaper-game-by-novita-komalasari-a5v93gthdu.openbot.site/#class-apollo).
+2. Select two strips to swap them. Match the rocket and tower to recover the launch date and time.
+3. Use the elapsed mission time to choose the landing date and GMT time. Select **Check answer**.
+
+A wrong answer gives a hint about the calculation without revealing the answer. Once both entries are correct, students can follow the full explanation on the timeline and check the NASA archive. To restart Apollo, select **Back to Photo 1** and confirm within four seconds.
+
+Use `WRIGHT-1903` for the first Wright case. Both class editions start fresh and keep personal progress separate. The teacher-created codes in Puzzle maker still work.
+
+## Explore the game
 
 Download `index.html` and open it in a current browser with JavaScript enabled. Choose ID for Indonesian or EN for English. All game code, illustrations, photographs and fonts are embedded. No install, account or API key is required.
 
@@ -19,7 +27,7 @@ Download `index.html` and open it in a current browser with JavaScript enabled. 
 Progress stays in local browser storage when available. A fresh browser profile starts at case one. Archive links need internet access. Printing a completed edition depends on browser support. Use **Download newspaper (PDF)** at the end of either edition for a one-page A4 keepsake with clickable sources. These are fixed, language-specific articles. The separate Print button invokes the browser print dialog.
 
 <details>
-<summary>Reproduce the first case in under a minute (spoilers)</summary>
+<summary>Try the first Proof desk case (spoilers)</summary>
 
 1. Open Proof desk. The draft reads 15, 12, 12 and 59 seconds.
 2. Select A and B, then **Swap & check**. One note matches at 71 seconds. The other gives 24 instead of 27. The proposed change is rejected.
@@ -29,6 +37,8 @@ Progress stays in local browser storage when available. A fresh browser profile 
 
 The swapped figures and newsroom notes are game elements. The restored measurements come from the archive.
 </details>
+
+![The proof desk compares a proposed correction with both editor notes.](proof-desk.png)
 
 ## Make a puzzle and play it offline
 
@@ -62,7 +72,7 @@ Claude Code and Codex also assisted with the editions, bilingual copy, illustrat
 
 ## Check the puzzle logic
 
-With Node.js installed, run the following command in the project directory. It reads the actual game functions from the HTML and checks 18 cases, both selection orders for all pairs, the original data and the feedback calculations. The test also checks all 18 alternative pairs. It exercises 2,000 sets of custom inputs, 24,000 ordered swaps, code round trips, single-character changes and invalid input. This is a sample of possible class puzzles. No package installation is required.
+With Node.js installed, run the following command in the project directory. It checks the class edition codes and Apollo landing hints in both languages. It reads the actual game functions from the HTML and checks 18 cases, both selection orders for all pairs, the original data and the feedback calculations. The test also checks all 18 alternative pairs. It exercises 2,000 sets of custom inputs, 24,000 ordered swaps, code round trips, single-character changes and invalid input. This is a sample of possible class puzzles. No package installation is required.
 
 ```sh
 node verify.cjs

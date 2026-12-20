@@ -106,3 +106,23 @@ for(let n=0;n<317;n++){
 console.log('Passed',exercises,'class exercises,',count,'ordered swaps, plus typo and range checks')
 
 console.log(frequencies);assert.equal(Object.keys(frequencies).length,6)
+
+// Check the same class code lookup and landing feedback used in the demo.
+const lookup = html.slice(html.indexOf('const classEditions='), html.indexOf('</script>', html.indexOf('const classEditions=')))
+const findEdition = new Function(lookup + ';return findEdition')()
+assert.equal(findEdition('APOLLO-11'), 'apollo')
+assert.equal(findEdition(' wright 1903 '), 'wright')
+assert.equal(findEdition('APOLLO-12'), undefined)
+assert.equal(findEdition('0GS5-1QTT-24'), undefined)
+const feedback = html.slice(html.indexOf('function apolloRetry('), html.indexOf('function addWhy('))
+for (const lang of [0,1]) {
+  const {apolloRetry, apolloWhy} = new Function('tr', feedback + ';return {apolloRetry, apolloWhy}')((id,en) => lang ? en : id)
+  assert.match(apolloRetry(0,1,0), lang ? /60 minutes/ : /60 menit/)
+  for (const wrong of [0,1,3]) {
+    const hint = apolloRetry(0,1,wrong)
+    assert.ok(hint.length > 0)
+    assert.doesNotMatch(hint, /20[.:]17/)
+  }
+  assert.match(apolloWhy(0)[1], /20[.:]17/)
+}
+console.log('Passed class edition lookup and bilingual Apollo landing feedback checks')
